@@ -110,3 +110,28 @@ taskList.appendChild(li);
 emptyState.hidden = list.length !== 0;
 renderProgress();
 }
+/* ---------- Progress: donut + priority bars computed from the same state ---------- */
+function renderProgress() {
+const total = tasks.length;
+const done = tasks.filter((t) => t.done).length;
+const pct = total ? Math.round((done / total) * 100) : 0;
+$('#task-count').textContent = total;
+$('#count-all').textContent = total;
+$('#count-pending').textContent = total - done;
+$('#count-completed').textContent = done;
+$('#legend-completed').textContent = done;
+$('#legend-pending').textContent = total - done;
+$('#legend-total').textContent = total;
+$('#progress-percent').textContent = `${pct}%`;
+$('#progress-text').textContent = `${done} of ${total} tasks completed`;
+$('#progress-donut').style.background =
+`conic-gradient(#16a34a 0% ${pct}%, #dbeafe ${pct}% 100%)`;
+const pending = tasks.filter((t) => !t.done);
+const byPriority = (p) => pending.filter((t) => t.priority === p).length;
+const max = Math.max(1, byPriority('High'), byPriority('Medium'), byPriority('Low'));
+for (const p of ['High', 'Medium', 'Low']) {
+const n = byPriority(p);
+$(`#num-${p.toLowerCase()}`).textContent = n;
+$(`#bar-${p.toLowerCase()}`).style.width = `${(n / max) * 100}%`;
+}
+}
