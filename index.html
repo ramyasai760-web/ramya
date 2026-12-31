@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="styles.css">
 <script src="app.js" defer></script>
 </head>
-<body
+<body>
  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <h1>Smart Study &amp; Task Dashboard</h1>
@@ -29,4 +29,28 @@
     <a href="#ai">
 ✨
  AI Study Assistant</a>
-  </nav
+    </nav>
+  <main id="main" class="dashboard">
+    <!-- Add / Edit task -->
+    <section class="card" id="add-task" aria-labelledby="add-title">
+      <h2 id="add-title">＋ <span id="form-heading">Add New Task</span></h2>
+      <form id="task-form">
+        <label for="task-name">Task Title *</label>
+        <input id="task-name" name="task" type="text"
+               placeholder="e.g., Complete JavaScript assignment" required maxlength="80">
+        <div class="row-2">
+          <div>
+            <label for="due-date">Due Date *</label>
+            <input id="due-date" name="due" type="date" required>
+          </div>
+          <div>
+            <label for="priority">Priority</label>
+            <select id="priority" name="priority">
+              <option>Low</option>
+              <option selected>Medium</option>
+              <option>High</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" id="submit-btn">Add Task</button>
+        <button type="button" id="cancel-edit" class="ghost" hidden>Cancel edit</button>
