@@ -54,3 +54,31 @@
         </div>
         <button type="submit" id="submit-btn">Add Task</button>
         <button type="button" id="cancel-edit" class="ghost" hidden>Cancel edit</button>
+        <!-- Task list -->
+<section class="card wide" id="tasks" aria-labelledby="tasks-title">
+<h2 id="tasks-title">☰ My Tasks (<span id="task-count">0</span>)</h2>
+COMMIT 3
+<ul id="task
+<div class="tabs" role="tablist" aria-label="Task status filter">
+<button type="button" class="tab active" data-filter="all">All (<span id="count
+all">0</span>)</button>
+<button type="button" class="tab" data-filter="pending">Pending (<span id="count
+pending">0</span>)</button>
+<button type="button" class="tab" data-filter="completed">Completed (<span id="count
+completed">0</span>)</button>
+</div>
+<div class="filters">
+<label class="sr-only" for="priority-filter">Filter by priority</label>
+<select id="priority-filter">
+<option value="all">All Priorities</option>
+<option>High</option><option>Medium</option><option>Low</option>
+</select>
+<label class="sr-only" for="search-input">Search tasks</label>
+<input id="search-input" type="search" placeholder="
+🔍
+  Search tasks...">
+</div>
+<ul id="task-list" class="task-list"></ul>
+<p id="empty-state" class="hint" hidden>No tasks match. Try another filter — or add one 
+above.</p>
+</section>
