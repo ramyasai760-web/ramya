@@ -135,3 +135,70 @@ $(`#num-${p.toLowerCase()}`).textContent = n;
 $(`#bar-${p.toLowerCase()}`).style.width = `${(n / max) * 100}%`;
 }
 }
+/* ---------- CRUD ---------- */
+form.addEventListener('submit', (event) => {
+event.preventDefault();                          
+// stop the Week 01 page reload!
+const task = {
+id: editingId ?? crypto.randomUUID(),
+title: nameInput.value.trim(),
+due: dueInput.value,
+priority: priorityInput.value,
+done: tasks.find((t) => t.id === editingId)?.done ?? false,
+};
+if (!task.title || !task.due) return;            
+// required validation already helps
+tasks = editingId
+? tasks.map((t) => (t.id === editingId ? task : t))   // UPDATE
+: [task, ...tasks];                                   
+// CREATE
+saveTasks();                                  
+resetForm();
+renderTasks();
+});
+// persistence
+function toggleTask(id) {
+tasks = tasks.map((t) => (t.id === id ? { ...t, done: !t.done } : t));
+saveTasks(); renderTasks();
+}
+function deleteTask(id) {
+const task = tasks.find((t) => t.id === id);
+if (task && confirm(`Delete "${task.title}"?`)) {
+tasks = tasks.filter((t) => t.id !== id);     
+// DELETE
+saveTasks(); renderTasks();
+}
+}
+function startEdit(id) {
+const task = tasks.find((t) => t.id === id);
+if (!task) return;
+editingId = id;
+nameInput.value = task.title;
+dueInput.value = task.due;
+priorityInput.value = task.priority;
+formHeading.textContent = 'Edit Task';
+submitBtn.textContent = 'Save Changes';
+cancelEditBtn.hidden = false;
+nameInput.focus();
+}
+function resetForm() {
+editingId = null;
+form.reset();
+priorityInput.value = 'Medium';
+formHeading.textContent = 'Add New Task';
+submitBtn.textContent = 'Add Task';
+cancelEditBtn.hidden = true;
+}
+cancelEditBtn.addEventListener('click', resetForm);
+/* ---------- Filters ---------- */
+document.querySelectorAll('.tabs .tab[data-filter]').forEach((btn) => {
+btn.addEventListener('click', () => {
+document.querySelectorAll('.tabs .tab[data-filter]').forEach((b) => 
+b.classList.remove('active'));
+btn.classList.add('active');
+statusFilter = btn.dataset.filter;
+renderTasks();
+});
+});
+priorityFilter.addEventListener('change', renderTasks);
+searchInput.addEventListener('input', renderTasks);
