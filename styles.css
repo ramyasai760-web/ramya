@@ -21,3 +21,35 @@ content:center;background:#dbeafe;padding:.6rem}
 .top-nav a.active{background:#fff;box-shadow:0 2px 8px rgba(30,58,138,.18)}
 .dashboard{display:grid;grid-template-columns:1fr;gap:1rem;max-width:1240px;margin:1.25rem 
 auto;padding:0 1rem}
+.card{background:var(--surface);border:1px solid var(--border);border
+radius:14px;padding:1.15rem;box-shadow:0 3px 12px #18263a0a}
+.card h2{margin-top:0;font-size:1.15rem}
+label{display:block;margin-top:.75rem;font-weight:600}
+input,select,textarea{display:block;width:100%;padding:.65rem;margin-top:.3rem;border:1px solid 
+#aebfd4;border-radius:8px;font:inherit;background:#fff}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+button{margin-top:1rem;padding:.65rem 1.1rem;background:var(--accent);color:#fff;border:0;border
+radius:8px;font-weight:700;cursor:pointer}
+button.ghost{background:#fff;color:var(--ink);border:1px solid var(--border)}
+:focus-visible{outline:3px solid #e18a19;outline-offset:2px}
+.tabs{display:flex;flex-wrap:wrap;gap:.35rem;background:#e2e8f0;border
+radius:10px;padding:.3rem;margin-bottom:.8rem}
+.tabs .tab{flex:1;margin-top:0;background:transparent;color:#475569;border
+radius:8px;padding:.5rem}
+.tabs .tab.active{background:var(--accent);color:#fff}
+.filters{display:grid;grid-template-columns:1fr 1.4fr;gap:.7rem;margin-bottom:.8rem}
+.task-list{list-style:none;margin:0;padding:0}
+.task{display:flex;align-items:center;gap:.7rem;border:1px solid var(--border);border
+radius:11px;padding:.65rem .75rem;margin-bottom:.6rem}
+.task input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--green)}
+.task .t{flex:1;min-width:0}
+.task .t b{overflow-wrap:anywhere}
+.task.done .t b{text-decoration:line-through;color:var(--muted)}
+.task small{display:block;color:var(--muted)}
+.badge{font-size:.72rem;font-weight:700;padding:.22rem .65rem;border-radius:999px;white
+space:nowrap}
+.b-done{background:#dcfce7;color:#166534}.b-high{background:#fee2e2;color:#991b1b}
+.b-med{background:#fef3c7;color:#92400e}.b-low{background:#dbeafe;color:#1e40af}
+.icon-btn{margin-top:0;padding:.4rem .55rem;background:#f1f5f9;color:var(--ink);border:1px solid 
+    var(--border)}
+.progress-flex{display:flex;align-items:center;gap:1.1rem}
