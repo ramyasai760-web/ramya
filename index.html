@@ -110,3 +110,66 @@ style="background:#f59e0b"></i></div><b id="num-medium">0</b></div>
       <div class="prio-row"><span>Low</span><div class="bar"><i id="bar-low" 
 style="background:#3b82f6"></i></div><b id="num-low">0</b></div>
     </section>
+     <!-- Notes -->
+    <section class="card" id="notes" aria-labelledby="notes-title">
+      <h2 id="notes-title">
+📝
+ Study Notes</h2>
+      <label for="study-notes">Your notes</label>
+      <textarea id="study-notes" rows="6"
+        placeholder="JavaScript ES6+ includes let/const, arrow functions, template literals, 
+destructuring, map/filter, promises and fetch for APIs."></textarea>
+      <div class="btn-row">
+        <button type="button" id="save-notes">
+💾
+ Save Notes</button>
+        <button type="button" id="clear-notes" class="ghost">
+🗑
+ Clear</button>
+      </div>
+      <p class="saved" id="notes-status" role="status">Notes are saved in this browser 
+(localStorage).</p>
+    </section>
+    <!-- AI assistant -->
+    <section class="card wide" id="ai" aria-labelledby="ai-title">
+      <h2 id="ai-title">
+🤖
+ AI Study Assistant
+        <span class="hint">(via Secure Proxy)</span></h2>
+        <div class="tabs ai-tabs" role="tablist" aria-label="AI mode">
+<button type="button" class="tab active" data-mode="summary">
+📝
+ Summarize</button>
+<button type="button" class="tab" data-mode="quiz">
+❓
+ Quiz</button>
+<button type="button" class="tab" data-mode="study-plan">
+🗓
+ Study Plan</button>
+</div>
+<label for="ai-input">Ask the AI (uses your saved notes)</label>
+<div class="ai-row">
+<input id="ai-input" type="text"
+value="Create a short summary of my notes on JavaScript ES6+.">
+<button type="button" id="ai-generate">
+✨
+ Generate</button>
+</div>
+<p class="hint">Never put an API key in this page. Requests go to the instructor secure 
+proxy.</p>
+<div class="output" aria-live="polite">
+<div class="output-head">
+<b id="ai-output-title">
+✨
+ Summary</b>
+<span class="via" id="ai-status">Ready</span>
+</div>
+<p id="ai-output">Generated output will appear here. Try Generate — if no proxy is 
+configured yet, you will see a clearly labelled demo fallback.</p>
+</div>
+</section>
+</main>
+<footer><p>Unit 1 • Smart Study &amp; Task Dashboard • Week 2 — With Functionality (CRUD + 
+localStorage + Secure AI Proxy)</p></footer>
+</body>
+</html>
