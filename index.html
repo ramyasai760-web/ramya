@@ -82,3 +82,31 @@ completed">0</span>)</button>
 <p id="empty-state" class="hint" hidden>No tasks match. Try another filter — or add one 
 above.</p>
 </section>
+ <!-- Progress -->
+    <section class="card" aria-labelledby="progress-title">
+      <h2 id="progress-title">
+📊
+ Task Progress</h2>
+      <div class="progress-flex">
+        <div class="donut" id="progress-donut"><span id="progress-percent">0%</span></div>
+        <div class="legend">
+          <p>
+✅
+ Completed: <b id="legend-completed">0</b></p>
+          <p>
+⭕
+ Pending: <b id="legend-pending">0</b></p>
+          <p>Total: <b id="legend-total">0</b></p>
+        </div>
+      </div>
+      <p class="hint" id="progress-text">0 of 0 tasks completed</p>
+      <h3>
+📈
+ Tasks by Priority <span class="hint">(pending)</span></h3>
+      <div class="prio-row"><span>High</span><div class="bar"><i id="bar-high" 
+style="background:#ef4444"></i></div><b id="num-high">0</b></div>
+      <div class="prio-row"><span>Medium</span><div class="bar"><i id="bar-medium" 
+style="background:#f59e0b"></i></div><b id="num-medium">0</b></div>
+      <div class="prio-row"><span>Low</span><div class="bar"><i id="bar-low" 
+style="background:#3b82f6"></i></div><b id="num-low">0</b></div>
+    </section>
