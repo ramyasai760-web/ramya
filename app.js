@@ -202,3 +202,89 @@ renderTasks();
 });
 priorityFilter.addEventListener('change', renderTasks);
 searchInput.addEventListener('input', renderTasks);
+/* ---------- Notes: save / clear / restore from localStorage ---------- */
+function loadNotes() {
+notesBox.value = localStorage.getItem(NOTES_KEY) || '';
+}
+$('#save-notes').addEventListener('click', () => {
+localStorage.setItem(NOTES_KEY, notesBox.value);
+notesStatus.textContent = '
+✅
+ Notes saved (localStorage)';
+});
+$('#clear-notes').addEventListener('click', () => {
+notesBox.value = '';
+localStorage.removeItem(NOTES_KEY);
+notesStatus.textContent = 'Notes cleared. Type and Save Notes to store them again.';
+});
+/* ---------- AI assistant via secure proxy (with labelled demo fallback) ---------- */
+const modePrompts = {
+summary: (notes, ask) => ask || `Create a short summary of my notes:\n${notes}`,
+quiz: (notes, ask) => ask || `Create 3 quiz questions from my notes:\n${notes}`,
+  'study-plan': (notes, ask) => ask || `Create a simple study plan from my notes:\n${notes}`,
+};
+const modeTitles = { summary: '
+✨
+ Summary', quiz: '
+❓
+ Quiz', 'study-plan': '
+🗓
+ Study Plan' };
+document.querySelectorAll('.ai-tabs .tab').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.ai-tabs .tab').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    aiMode = btn.dataset.mode;
+    $('#ai-output-title').textContent = modeTitles[aiMode];
+  });
+});
+/* Demo fallback ONLY for offline/file:// practice — clearly labelled, no fake "AI" claim */
+function demoFallback(notes) {
+  const clean = notes.replace(/\s+/g, ' ').trim();
+  if (!clean) return 'Add some study notes first, then press Generate again.';
+  const sentences = clean.split(/(?<=[.!?])\s+/).filter(Boolean);
+  if (aiMode === 'quiz') {
+    return `Demo fallback (no proxy configured): turn your first note into a question — "What 
+does this describe: ${sentences[0].slice(0, 120)}${sentences[0].length > 120 ? '…' : ''}"`;
+  }
+  if (aiMode === 'study-plan') {
+    return `Demo fallback (no proxy configured):\n1) Read your notes once.\n2) Say the key ideas 
+aloud.\n3) Write one practice question.\n4) Revisit tomorrow.`;
+  }
+  return `Demo fallback (no proxy configured): ${sentences.slice(0, 3).join(' ')}`;
+}
+const aiOutput = $('#ai-output');
+const aiStatus = $('#ai-status');
+const generateBtn = $('#ai-generate');
+generateBtn.addEventListener('click', async () => {
+  const notes = notesBox.value.trim();
+  const prompt = modePrompts[aiMode](notes, $('#ai-input').value.trim());
+  generateBtn.disabled = true;
+  aiStatus.textContent = '
+⏳
+ Generating via secure AI proxy…';
+  aiOutput.textContent = 'Please wait…';
+  try {
+    const res = await fetch(AI_PROXY_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ mode: aiMode, prompt, notes }),
+    });
+    if (!res.ok) throw new Error(`Proxy returned ${res.status}`);
+    const data = await res.json();
+    aiOutput.textContent = data.reply || data.output || 'The proxy responded, but with no text.';
+    aiStatus.textContent = '
+✅
+ Generated via secure AI proxy';
+  } catch (err) {
+    // file:// or no server yet -> teach with a labelled fallback, don't crash
+    aiOutput.textContent = demoFallback(notes);
+    aiStatus.textContent = 'Demo fallback — proxy not reachable from this page';
+    console.warn('AI proxy unavailable, using demo fallback:', err.message);
+  } finally {
+    generateBtn.disabled = false;
+  }
+});
+/* ---------- Init ---------- *
+loadNotes();
+renderTasks();
